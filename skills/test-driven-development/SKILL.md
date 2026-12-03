@@ -20,6 +20,7 @@ Layers:
 - End to end (few, critical journeys): act via `data-testid="{area}-{element}"`, assert via role or text with a retrying assertion. Wait on what the app does (a known response, or the part's `data-state`), never on a sleep or `networkidle`.
 - Each journey runs against a production build, never a dev server, seeds its own data, fakes outside services, starts once the app answers its readiness check, fakes the clock, reduces motion and asserts end state, never a duration, ms budget or animation timing.
 - CI retries an e2e test once with a trace; one that passes only on retry is flaky: fix it, never set its retries to 0.
+- CI proves everything on Linux; macOS jobs run only one named test script listing the tests of code that branches on the operating system, and a test fails when such code exists without its tests in that list.
 
 Rules:
 - Name tests as the rule, in domain language: `refuses a second claim while a lease is held`.
